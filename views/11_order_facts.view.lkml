@@ -1,4 +1,4 @@
-include: "/models/**/looker_developer_guide.model.lkml"
+include: "/models/**/look_ecomm.model.lkml"
 view: order_facts {
   view_label: "Order Facts"
   derived_table: {
