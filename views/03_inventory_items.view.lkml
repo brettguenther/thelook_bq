@@ -107,6 +107,8 @@ view: inventory_items {
     type: sum
     value_format_name: usd
     sql: ${cost} ;;
+    synonyms: ["cost", "COGS", "total cost"]
+    description: "Total cost of inventory items, representing cost of goods sold."
   }
 
   measure: average_cost {
@@ -131,6 +133,8 @@ view: inventory_items {
       field: is_sold
       value: "No"
     }
+    synonyms: ["items in stock", "inventory on hand", "stock on hand"]
+    description: "The number of inventory items that have not yet been sold."
   }
 
   measure: stock_coverage_ratio {

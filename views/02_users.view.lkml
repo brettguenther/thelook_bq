@@ -201,6 +201,8 @@ view: users {
   dimension: traffic_source {
     label: "Traffic Source"
     sql: ${TABLE}.traffic_source ;;
+    synonyms: ["acquisition source", "marketing channel", "traffic source"]
+    description: "The channel through which the user was acquired."
   }
 
   dimension: ssn {
@@ -229,6 +231,8 @@ view: users {
     label: "Count"
     type: count
     drill_fields: [detail*]
+    synonyms: ["customers", "shoppers", "users", "user count"]
+    description: "The total count of registered users."
   }
 
   measure: count_percent_of_total {

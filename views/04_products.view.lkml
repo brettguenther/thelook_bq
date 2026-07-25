@@ -14,6 +14,8 @@ view: products {
     label: "Category"
     sql: TRIM(${TABLE}.category) ;;
     drill_fields: [item_name]
+    synonyms: ["categories", "product category"]
+    description: "The category classification of the product (e.g., Jeans, Sweaters)."
   }
 
   dimension: item_name {
@@ -25,6 +27,8 @@ view: products {
   dimension: brand {
     label: "Brand"
     sql: TRIM(${TABLE}.brand) ;;
+    synonyms: ["brands", "manufacturer"]
+    description: "The brand name of the product."
     link: {
       label: "Website"
       url: "http://www.google.com/search?q={{ value | encode_uri }}+clothes&btnI"
@@ -169,6 +173,8 @@ view: products {
   dimension: department {
     label: "Department"
     sql: TRIM(${TABLE}.department) ;;
+    synonyms: ["departments", "gender section"]
+    description: "The department classification of the product, typically Men or Women."
   }
 
   dimension: sku {

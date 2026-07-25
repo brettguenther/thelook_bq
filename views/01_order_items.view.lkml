@@ -46,6 +46,8 @@ view: order_items {
     type: count_distinct
     drill_fields: [detail*]
     sql: ${order_id} ;;
+    synonyms: ["orders", "order count"]
+    description: "The total count of distinct order IDs."
   }
 
   measure: first_purchase_count {
@@ -57,6 +59,8 @@ view: order_items {
       value: "Yes"
     }
     drill_fields: [user_id, users.name, users.email, order_id, created_date, users.traffic_source]
+    synonyms: ["new customers", "first purchases", "first time buyers"]
+    description: "The count of orders representing a customer's first purchase."
   }
 
   dimension: order_id_no_actions {
@@ -243,6 +247,8 @@ view: order_items {
     type: average
     value_format_name: decimal_2
     sql: ${days_to_process} ;;
+    synonyms: ["delivery speed", "processing speed", "average days to process"]
+    description: "The average number of days from order creation to shipment (or current time if processing)."
   }
 
   measure: average_shipping_time {
@@ -250,6 +256,8 @@ view: order_items {
     type: average
     value_format_name: decimal_2
     sql: ${shipping_time} ;;
+    synonyms: ["shipping time", "average shipping time", "transit time"]
+    description: "The average number of days from order shipment to delivery."
   }
 
 ########## Financial Information ##########
@@ -289,6 +297,8 @@ view: order_items {
     value_format_name: usd
     sql: ${sale_price} ;;
     drill_fields: [detail*]
+    synonyms: ["revenue", "sales", "total sales", "GMV", "turnover"]
+    description: "Total sales revenue from completed or processing orders."
   }
 
   measure: total_gross_margin {
@@ -298,6 +308,8 @@ view: order_items {
     sql: ${gross_margin} ;;
     # drill_fields: [detail*]
     drill_fields: [user_id, average_sale_price, total_gross_margin]
+    synonyms: ["margin", "profit", "gross profit"]
+    description: "Total profit margin, calculated as sale price minus product cost."
   }
 
   measure: average_sale_price {
@@ -306,6 +318,8 @@ view: order_items {
     value_format_name: usd
     sql: ${sale_price} ;;
     drill_fields: [detail*]
+    synonyms: ["average order value", "AOV"]
+    description: "Average price of individual items sold."
   }
 
   measure: median_sale_price {
@@ -329,6 +343,8 @@ view: order_items {
     type: number
     value_format_name: percent_2
     sql: 1.0 * ${total_gross_margin}/ nullif(${total_sale_price},0) ;;
+    synonyms: ["margin percentage", "profitability"]
+    description: "The percentage of sales revenue that is profit after COGS is deducted."
   }
 
   measure: average_spend_per_user {
@@ -356,6 +372,8 @@ view: order_items {
       value: "yes"
     }
     drill_fields: [detail*]
+    synonyms: ["returns", "returned items"]
+    description: "The total number of items that were returned by customers."
   }
 
   measure: returned_total_sale_price {
@@ -374,6 +392,8 @@ view: order_items {
     type: number
     value_format_name: percent_2
     sql: 1.0 * ${returned_count} / nullif(${count},0) ;;
+    synonyms: ["return rate", "refund rate"]
+    description: "The percentage of sold items that were returned."
   }
 
 
