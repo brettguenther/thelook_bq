@@ -1,4 +1,4 @@
-connection: "default_bigquery_connection"
+connection: "the_look_bq_test"
 include: "/views/**/*.view" # include all the views
 ## test
 
